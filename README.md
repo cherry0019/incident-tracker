@@ -11,6 +11,7 @@ Incident Tracker provides a centralized platform where teams can report incident
 ## Features
 
 - Create incidents with title, service, severity, and description.
+- Edit existing incident details.
 - Manage incident lifecycle: Open → Investigating → Resolved.
 - Reopen resolved incidents.
 - Search incidents by title or service.
@@ -19,6 +20,8 @@ Incident Tracker provides a centralized platform where teams can report incident
 - Dashboard statistics for incident statuses and active severity levels.
 - Delete incidents with confirmation.
 - Client-side and server-side validation.
+- API rate limiting for request protection.
+- HTTP security headers using Helmet.
 - Responsive interface with light and dark mode.
 
 ## Technologies Used
@@ -29,6 +32,7 @@ Incident Tracker provides a centralized platform where teams can report incident
 | Backend | Node.js, Express.js |
 | Frontend | React 18, Vite |
 | Testing | Jest, Supertest, mongodb-memory-server |
+| Security | Helmet, express-rate-limit |
 
 ## Project Architecture
 
@@ -126,7 +130,7 @@ The application validates user input and displays appropriate error messages whe
 ### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/cherry0019/incident-tracker.git
 cd incident-tracker
 ```
 
@@ -137,7 +141,7 @@ cd server
 npm install
 ```
 
-Create a `.env` file using `.env.example` and configure:
+Create a `.env` file inside the server directory:
 
 ```env
 PORT=5000
@@ -147,7 +151,7 @@ CLIENT_ORIGIN=http://localhost:5173
 
 ### 3. Configure the frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd client
@@ -160,8 +164,9 @@ Start MongoDB Server first.
 
 ### Backend
 
+From the server directory:
+
 ```bash
-cd server
 npm run dev
 ```
 
@@ -169,8 +174,9 @@ Backend URL: `http://localhost:5000`
 
 ### Frontend
 
+From the client directory:
+
 ```bash
-cd client
 npm run dev
 ```
 
@@ -180,10 +186,9 @@ Frontend URL: `http://localhost:5173`
 
 The backend uses Jest and Supertest to test API functionality.
 
-Run the tests:
+Run the tests from the server directory:
 
 ```bash
-cd server
 npm test
 ```
 
@@ -213,7 +218,15 @@ npm test
 - Dashboard statistics.
 - Unknown route handling.
 
-Manual frontend testing was also performed for the incident creation, status updates, search, filtering, deletion, and persistence workflows.
+Manual frontend testing was also performed for incident creation, editing, status updates, search, filtering, deletion, and persistence workflows.
+
+### Frontend Build Verification
+
+The production frontend build was successfully verified using:
+
+```bash
+npm run build
+```
 
 ## Design Decisions
 
@@ -221,27 +234,33 @@ Manual frontend testing was also performed for the incident creation, status upd
 - Controllers whitelist editable fields to prevent unauthorized field modifications.
 - Search input is regex-escaped to prevent unsafe query patterns.
 - The Express application is separated from the server startup file to support automated testing.
+- Helmet is used to configure HTTP security headers.
+- Express rate limiting helps protect API endpoints from excessive requests.
 
-## AI Development Experience – Code0
+## AI Development Experience
 
-This section documents actual development activities performed using the Code0 VS Code extension.
+AI tools were used as development assistants during implementation, debugging, and code improvement.
 
-Overall Experience:
+### Tools Used
 
-_To be completed based on actual Code0 usage._
+- ChatGPT
+- Continue VS Code extension with Gemini API
 
-### Tasks Where I Used Code0
+### Development Activities
 
-1. Understanding the project architecture – To be documented.
-2. Backend development assistance – To be documented.
-3. Debugging and resolving errors – To be documented.
-4. Testing and validation – To be documented.
-5. Code review and improvements – To be documented.
+1. **Project Understanding:** Used AI assistance to understand the project structure, application workflow, and responsibilities of frontend and backend components.
+2. **Backend Improvements:** Received assistance with reviewing API implementation and identifying opportunities for security improvements.
+3. **Debugging:** Used AI assistance to investigate development errors and resolve implementation issues.
+4. **Feature Development:** Used AI assistance while implementing the incident editing functionality.
+5. **Testing:** Reviewed test results and verified application behavior after code changes.
+
+AI-generated suggestions were reviewed, implemented, and tested during development.
+
+**Note:** The Code0 VS Code extension was not used during this implementation. Continue and ChatGPT were the AI tools used.
 
 ## Known Limitations
 
 - No authentication or multi-user support.
-- Incident title and description editing is not available through the UI.
 - Search uses case-insensitive regular expressions rather than a dedicated text index.
 - No real-time updates between multiple users.
 - Frontend automated tests are not currently implemented; frontend functionality was verified manually.
@@ -251,7 +270,6 @@ _To be completed based on actual Code0 usage._
 - User authentication and authorization.
 - Multi-user incident assignment.
 - Real-time incident notifications.
-- Incident editing through the frontend.
 - Frontend automated testing.
 - Advanced reporting and analytics.
 
